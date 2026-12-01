@@ -6,6 +6,8 @@
 #include "stddef.h"
 
 
+void ReturnValueCheck(struct errorReturn* ret_val);
+
 
 #define CREATE_RETURNING_VALUE(errorCode){  \
     struct errorReturn ret_val= {};         \
@@ -16,7 +18,6 @@
                                             \
 }
 
-void ReturnValueCheck(struct errorReturn* ret_val);
 
 enum Error
 {
@@ -31,11 +32,16 @@ enum Error
 
     //FileErrors
 
+
     ArgumentsHasntMatched       =   6,
-    NullFilePointer             =   7,
+    CommandHasntMatched         =   7,
+    ValueHasntMatched           =   8,
+    NullFilePointer             =   9,
 
     //AssErrors
 
+    LableOverflow               =   10,
+    LableHasntMatched           =   11,
 
 };
 

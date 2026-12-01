@@ -1,11 +1,10 @@
-// #ifdef RETURN
+#ifndef RETURN
 
-// #define RETURN
+#define RETURN
 
 
 #include <stddef.h>
 #include <stdio.h>
-#include "hzhz.h"
 
 
 void ReturnValueCheck(struct errorReturn* ret_val);
@@ -39,9 +38,29 @@ void ReturnValueCheck(struct errorReturn* ret_val)
             break;
             
         case  ArgumentsHasntMatched:
-            fprintf(stderr, "Wrong input from File at line %d, in file %s", ret_val -> line, ret_val -> file_name);
+            fprintf(stderr, "Wrong input from File at line %d, in file %s\n", ret_val -> line, ret_val -> file_name);
             break;
 
+        case CommandHasntMatched:
+            fprintf(stderr, "Wronf input of command name at line %d, in file %s\n", ret_val -> line, ret_val -> file_name);
+            break;
+
+        case ValueHasntMatched:
+            fprintf(stderr, "Wrong input of value at line %d? in file %s\n", ret_val -> line, ret_val -> file_name);
+            break;
+
+        case NullFilePointer:
+            fprintf(stderr, "Failed to make a pointer at File at line %d, in file %s\n", ret_val -> line, ret_val -> file_name);
+            break;
+
+        case LableOverflow:
+            fprintf(stderr, "Lable Table has been overflowed at lilne %d,  in file %s\n", ret_val -> line, ret_val -> file_name);
+            break;
+        
+        case LableHasntMatched:
+            fprintf(stderr, "Wrong input of lable at lilne %d in file %s\n", ret_val -> line, ret_val -> file_name);
+            break;
+        
         default:
             break;
     }
@@ -49,4 +68,4 @@ void ReturnValueCheck(struct errorReturn* ret_val)
     return;
 }
 
-// #endif
+#endif
